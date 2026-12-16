@@ -45,13 +45,31 @@
       border-radius: 10px;
       box-shadow: 0 2px 8px #ddd;
     }
+
+    /* Button styling */
+    .button {
+      display: inline-block;
+      background: #172b4d;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: #345488;
+    }
+
   </style>
 </head>
 
 <body>
 
 <header>
-  <h1>UK Election Nowcast</h1>
+  <h1>UK Election Forecasts</h1>
   <p>Tracking the next UK General Election</p>
 </header>
 
@@ -64,32 +82,88 @@
 
 <main id="home">
 
- <div class="card" id="seats">
+  <!-- INTERACTIVE DATAWRAPPER MAP -->
 
-  <h2>2029 UK General Election Forecast</h2>
+  <div class="card" id="map">
 
-  <p>
-    Explore our latest constituency-level
-    projections using the interactive map below.
-  </p>
+    <h2>2029 UK General Election Forecast</h2>
 
-  <iframe title="2029 UK General Election Nowcast" aria-label="Choropleth map" id="datawrapper-chart-ILx1X" src="https://datawrapper.dwcdn.net/ILx1X/258/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="2033" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+    <p>
+      Explore our latest constituency-level
+      projections using the interactive map below.
+    </p>
 
-</div>
+    <iframe
+      title="2029 UK General Election Nowcast"
+      aria-label="Choropleth map"
+      id="datawrapper-chart-ILx1X"
+      src="https://datawrapper.dwcdn.net/ILx1X/258/"
+      scrolling="no"
+      frameborder="0"
+      style="width: 0; min-width: 100% !important; border: none;"
+      height="2033"
+      data-external="1">
+    </iframe>
+
+    <script type="text/javascript">
+      (function() {
+        function e() {
+          window.addEventListener("message", function(e) {
+            if (e.data["datawrapper-height"] !== void 0) {
+              var t = document.querySelectorAll("iframe");
+
+              for (var n in e.data["datawrapper-height"]) {
+                for (var r = 0, i; i = t[r]; r++) {
+                  if (i.contentWindow === e.source) {
+                    var a = e.data["datawrapper-height"][n] + "px";
+                    i.style.height = a;
+                  }
+                }
+              }
+            }
+          });
+        }
+        e();
+      })();
+    </script>
+
+  </div>
+
+  <!-- NATIONAL POLLING -->
 
   <div class="card" id="polling">
+
     <h2>National Polling</h2>
+
     <p>Latest polling averages will appear here.</p>
+
   </div>
+
+  <!-- SEAT PROJECTION WITH BUTTON -->
 
   <div class="card" id="seats">
+
     <h2>Seat Projection</h2>
-    <p>Our election projections will appear here.</p>
+
+    <p>
+      Explore our latest constituency-level
+      forecasts for the 2029 General Election.
+    </p>
+
+    <a href="constituencies.html" class="button">
+      Explore Constituency Forecasts
+    </a>
+
   </div>
 
+  <!-- METHODOLOGY -->
+
   <div class="card" id="methodology">
+
     <h2>Methodology</h2>
+
     <p>Learn how the election model works.</p>
+
   </div>
 
 </main>
